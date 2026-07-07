@@ -1,25 +1,85 @@
 @import "tailwindcss";
 
+@variant dark (.dark &);
+
 :root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+  
+  --primary: #2563eb;
+  --secondary: #0ea5e9;
+  --accent: #7c3aed;
+  
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  
+  --muted: #f8fafc;
+  --muted-foreground: #64748b;
+  --secondary-foreground: #475569;
+  
+  --border: #e2e8f0;
+  
+  /* Fonts fallback definitions */
+  --font-geist-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-geist-mono: "Fira Code", "Courier New", Courier, monospace;
+  
+  /* Glassmorphism: Bright frosted-glass cards with subtle shadows for light mode */
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --card-border: rgba(226, 232, 240, 0.8);
+  --radial-glow: rgba(37, 99, 235, 0.02);
+  
+  --shadow-premium: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+.dark {
   --background: #030712;
-  --foreground: #F8FAFC;
+  --foreground: #f8fafc;
   
-  --primary: #2563EB;
-  --secondary: #38BDF8;
-  --accent: #8B5CF6;
+  --primary: #2563eb;
+  --secondary: #38bdf8;
+  --accent: #8b5cf6;
   
-  --card-bg: rgba(8, 12, 28, 0.6);
+  --card: #080c1c;
+  --card-foreground: #f8fafc;
+  
+  --muted: #0f172a;
+  --muted-foreground: #94a3b8;
+  --secondary-foreground: #cbd5e1;
+  
+  --border: rgba(255, 255, 255, 0.08);
+  
+  /* Fonts fallback definitions */
+  --font-geist-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-geist-mono: "Fira Code", "Courier New", Courier, monospace;
+  
+  /* Glassmorphism: Dark glass cards */
+  --card-bg: rgba(8, 12, 28, 0.65);
   --card-border: rgba(255, 255, 255, 0.05);
+  --radial-glow: rgba(37, 99, 235, 0.05);
+  
+  --shadow-premium: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
 }
 
 @theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  
+  --color-primary-text: var(--foreground);
+  --color-secondary-text: var(--secondary-foreground);
+  --color-muted-text: var(--muted-foreground);
+  
+  --color-border: var(--border);
   --color-primary: var(--primary);
   --color-secondary: var(--secondary);
   --color-accent: var(--accent);
   --color-card-bg: var(--card-bg);
   --color-card-border: var(--card-border);
+  --color-radial-glow: var(--radial-glow);
+  --shadow-premium: var(--shadow-premium);
   
   --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
@@ -30,48 +90,52 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 /* Glassmorphism Styles */
 .glass-panel {
-  background: rgba(8, 12, 28, 0.65);
+  background: var(--card-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-premium);
+  transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 .glass-card {
-  background: linear-gradient(135deg, rgba(8, 12, 28, 0.7) 0%, rgba(15, 23, 42, 0.4) 100%);
+  background: var(--card-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-premium);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card:hover {
   border-color: rgba(56, 189, 248, 0.25);
-  box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.12),
-              0 0 20px -5px rgba(139, 92, 246, 0.1);
+  box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.15),
+              0 0 20px -5px rgba(139, 92, 246, 0.15);
   transform: translateY(-2px);
 }
 
 /* Gradients and Text Glow */
 .text-gradient-premium {
-  background: linear-gradient(135deg, #F8FAFC 10%, #E2E8F0 50%, #38BDF8 90%);
+  background: linear-gradient(135deg, var(--foreground) 10%, #94a3b8 50%, var(--secondary) 90%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .text-gradient-blue {
-  background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .text-gradient-purple {
-  background: linear-gradient(135deg, #C084FC 0%, #8B5CF6 100%);
+  background: linear-gradient(135deg, #c084fc 0%, #8b5cf6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -113,21 +177,33 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #030712;
+  background: var(--background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(148, 163, 184, 0.2);
   border-radius: 9999px;
-  border: 2px solid #030712;
+  border: 2px solid var(--background);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(148, 163, 184, 0.4);
+}
+
+/* Scroll progress indicator */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, #2563eb, #38bdf8, #8b5cf6);
+  transform-origin: 0%;
+  z-index: 100;
 }
 
 /* Selection */
 ::selection {
   background: rgba(56, 189, 248, 0.2);
-  color: #F8FAFC;
+  color: var(--foreground);
 }

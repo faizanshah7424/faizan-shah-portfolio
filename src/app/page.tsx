@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import TechStack from "@/components/TechStack";
+import WhyWorkWithMe from "@/components/WhyWorkWithMe";
 import AIExpertise from "@/components/AIExpertise";
 import Projects from "@/components/Projects";
 import Github from "@/components/Github";
@@ -13,8 +14,8 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-50 flex flex-col justify-between selection:bg-sky-500/20 selection:text-sky-300">
-      {/* Navigation bar */}
+    <div className="min-h-screen bg-background text-primary-text flex flex-col justify-between selection:bg-sky-500/20 selection:text-sky-600 dark:selection:text-sky-300 transition-colors duration-300">
+      {/* Navigation bar & Scroll progress indicator */}
       <Navbar />
 
       {/* Main Page Layout */}
@@ -28,26 +29,29 @@ export default function Home() {
         {/* 3. Tech Stack Section */}
         <TechStack />
 
-        {/* 4. AI Expertise Section */}
+        {/* 4. Why Work With Me Section */}
+        <WhyWorkWithMe />
+
+        {/* 5. AI Expertise Section */}
         <AIExpertise />
 
-        {/* 5. Featured Projects Section */}
+        {/* 6. Featured Case Studies Section */}
         <Projects />
 
-        {/* 6. GitHub Contribution Section */}
+        {/* 7. GitHub Contribution Section */}
         <Github />
 
-        {/* 7. Services & Consultations */}
+        {/* 8. Services & Consultations */}
         <Services />
 
-        {/* 8. Client Testimonials */}
+        {/* 9. Client References & Trust */}
         <Testimonials />
 
-        {/* 9. Contact Coordination Form */}
+        {/* 10. Contact Coordination Form */}
         <Contact />
       </main>
 
-      {/* 10. Footer Section */}
+      {/* 11. Footer Section */}
       <Footer />
     </div>
   );

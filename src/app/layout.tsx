@@ -1,20 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const geistSans = { variable: "" };
+const geistMono = { variable: "" };
 
 export const metadata: Metadata = {
   title: "Faizan Shah | CodeOrbit AI — AI & Full-Stack Developer",
-  description: "Building Intelligent Web Applications with AI. Specializing in Next.js, TypeScript, OpenAI API, Multi-Agent Systems, and scalable SaaS platforms.",
+  description: "I build AI-powered applications, scalable web platforms, automation systems, and modern SaaS products using Next.js, React, TypeScript, Python, and OpenAI APIs.",
   keywords: [
     "Faizan Shah",
     "CodeOrbit AI",
@@ -27,16 +19,16 @@ export const metadata: Metadata = {
     "Web Automation",
     "AI Agents"
   ],
-  authors: [{ name: "Faizan Shah", url: "https://codeorbit.ai" }],
+  authors: [{ name: "Faizan Shah", url: "https://github.com/faizanshah7424" }],
   creator: "Faizan Shah",
   publisher: "CodeOrbit AI",
-  metadataBase: new URL("https://codeorbit.ai"),
+  metadataBase: new URL("https://github.com/faizanshah7424"),
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://codeorbit.ai",
+    url: "https://github.com/faizanshah7424",
     title: "Faizan Shah | CodeOrbit AI — AI & Full-Stack Developer",
-    description: "Building Intelligent Web Applications with AI. Specializing in Next.js, TypeScript, OpenAI API, Multi-Agent Systems, and scalable SaaS platforms.",
+    description: "I build AI-powered applications, scalable web platforms, automation systems, and modern SaaS products using Next.js, React, TypeScript, Python, and OpenAI APIs.",
     siteName: "CodeOrbit AI",
     images: [
       {
@@ -50,7 +42,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Faizan Shah | CodeOrbit AI — AI & Full-Stack Developer",
-    description: "Building Intelligent Web Applications with AI. Specializing in Next.js, TypeScript, OpenAI API, Multi-Agent Systems, and scalable SaaS platforms.",
+    description: "I build AI-powered applications, scalable web platforms, automation systems, and modern SaaS products using Next.js, React, TypeScript, Python, and OpenAI APIs.",
     images: ["/og-image.png"],
     creator: "@FaizanShah"
   },
@@ -77,10 +69,12 @@ export default function RootLayout({
     "name": "Faizan Shah",
     "alternateName": "CodeOrbit AI",
     "jobTitle": "AI & Full-Stack Developer",
-    "url": "https://codeorbit.ai",
-    "image": "https://codeorbit.ai/profile.png",
+    "url": "https://github.com/faizanshah7424",
+    "image": "https://avatars.githubusercontent.com/u/100000000?v=4", // fallback or actual avatar URL
+    "email": "engr.faizanshah.dev@gmail.com",
+    "telephone": "+923122376003",
     "sameAs": [
-      "https://github.com/Faizan-shah-portfolio", // using repo format or actual Github URL
+      "https://github.com/faizanshah7424",
       "https://linkedin.com/in/faizanshah"
     ],
     "knowsAbout": [
@@ -104,16 +98,37 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full dark antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       style={{ scrollBehavior: "smooth" }}
+      suppressHydrationWarning
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  const saved = localStorage.getItem('theme');
+                  if (saved === 'light') {
+                    document.documentElement.classList.remove('dark');
+                  } else {
+                    document.documentElement.classList.add('dark');
+                  }
+                } catch (e) {
+                  document.documentElement.classList.add('dark');
+                }
+              })();
+            `,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full bg-slate-950 text-slate-50 selection:bg-sky-500/20 selection:text-sky-300 font-sans antialiased overflow-x-hidden">
+      <body className="min-h-full bg-background text-primary-text selection:bg-sky-500/20 selection:text-sky-600 dark:selection:text-sky-300 font-sans antialiased overflow-x-hidden">
+        {/* Dynamic Scroll Progress Indicator */}
+        <div id="scroll-progress" />
         {children}
       </body>
     </html>
